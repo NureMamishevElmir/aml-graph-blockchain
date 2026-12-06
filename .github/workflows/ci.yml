@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npx hardhat compile
+      - name: Тести контрактів
+        run: npx hardhat test
+      - name: Покриття
+        run: npx hardhat coverage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/
+      - name: Slither
+        uses: crytic/slither-action@v0.4.0
+        with:
+          fail-on: none
+          slither-args: --filter-paths "node_modules|baseline|mocks" --exclude-informational
+          node-version: 22
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Тести ML, API та оракула (без інтеграційних)
+        run: pytest -m "not integration and not data" -q

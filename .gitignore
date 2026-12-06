@@ -1,0 +1,16 @@
+node_modules/
+.env
+data/
+ml/models/
+ml/cache/
+artifacts/
+cache/
+typechain-types/
+coverage/
+coverage.json
+dist/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+frontend/dist/
+deployments/localhost.json

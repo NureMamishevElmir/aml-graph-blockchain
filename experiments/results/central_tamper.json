@@ -1,0 +1,7 @@
+{
+  "statusAfterTamper": "Dismissed",
+  "digestChanged": true,
+  "serverRejectedChange": false,
+  "auditorWithoutOwnCopyCanDetect": false,
+  "note": "Зміна пройшла без жодної помилки; виявити її можна лише маючи власну копію старого дайджесту."
+}

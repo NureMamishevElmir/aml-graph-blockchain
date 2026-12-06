@@ -1,0 +1,93 @@
+{
+  "attacks": [
+    {
+      "id": "A1",
+      "attack": "Виклик 6 захищених функцій без ролі",
+      "target": "всі контракти",
+      "outcome": "AccessControlUnauthorizedAccount, AccessControlUnauthorizedAccount, AccessControlUnauthorizedAccount, AccessControlUnauthorizedAccount, AccessControlUnauthorizedAccount, AccessControlUnauthorizedAccount",
+      "defended": true,
+      "note": ""
+    },
+    {
+      "id": "A2",
+      "attack": "Підроблений оракул: чужий ключ; законний ключ, але нереєстрована версія моделі",
+      "target": "EntityRegistry",
+      "outcome": "AccessControlUnauthorizedAccount; UnknownModel",
+      "defended": true,
+      "note": ""
+    },
+    {
+      "id": "A3",
+      "attack": "Повторна відправка того самого результату (replay)",
+      "target": "EntityRegistry, CaseManager",
+      "outcome": "AlreadyFlagged; CaseAlreadyOpen",
+      "defended": true,
+      "note": ""
+    },
+    {
+      "id": "A4",
+      "attack": "Підміна файлу доказу у сховищі",
+      "target": "IPFS/сховище + verifyEvidence",
+      "outcome": "справжній=true, підмінений=false",
+      "defended": true,
+      "note": "Підміна виявляється за хешем; сам хеш у ланцюгу змінити неможливо."
+    },
+    {
+      "id": "A5",
+      "attack": "Аналітик у чужій справі; аналітик закриває справу; керівник закриває справу, де він сам аналітик",
+      "target": "CaseManager",
+      "outcome": "NotAssignee; AccessControlUnauthorizedAccount; ConflictOfInterest",
+      "defended": true,
+      "note": ""
+    },
+    {
+      "id": "A6",
+      "attack": "Масове додавання доказів до однієї справи (DoS сховища)",
+      "target": "EntityRegistry",
+      "outcome": "прийнято 50 із 61 спроби",
+      "defended": true,
+      "note": "Ліміт MAX_EVIDENCE = 50."
+    },
+    {
+      "id": "A7",
+      "attack": "Викрадений ключ оракула: масові позначки, спроба закрити справу",
+      "target": "EntityRegistry, CaseManager",
+      "outcome": "встигли позначити 25 вузлів (було 2); після pause: EnforcedPause; після заміни ключа: AccessControlUnauthorizedAccount; закриття справи: AccessControlUnauthorizedAccount",
+      "defended": true,
+      "note": "Шкода обмежена позначками (без закриття справ і без зміни доказів); справи автоматично не відкриваються без openCase, а ліміт на крок діє в самому оракулі."
+    },
+    {
+      "id": "A8",
+      "attack": "Виклик із контракту-зловмисника (спроба повторного входу)",
+      "target": "EntityRegistry",
+      "outcome": "AccessControlUnauthorizedAccount",
+      "defended": true,
+      "note": ""
+    }
+  ],
+  "failures": [
+    {
+      "id": "F1",
+      "scenario": "Оракул недоступний",
+      "behaviour": "Уже відкриті справи проходять увесь цикл без оракула; нові справи не з'являються, поки оракул не повернеться (оракул не є частиною шляху керівника й аналітика).",
+      "dataLost": false
+    },
+    {
+      "id": "F2",
+      "scenario": "IPFS/сховище недоступне",
+      "behaviour": "У ланцюгу лишаються 50 хешів доказів і CID; нові докази не можна завантажити, але аналітик може передати справу з висновком; перевірка файлу можлива, щойно сховище відновиться.",
+      "dataLost": false
+    },
+    {
+      "id": "F3",
+      "scenario": "Транзакцію відхилено (revert)",
+      "behaviour": "Стан справи після відхиленої транзакції не змінився; інтерфейс показує розшифровану помилку.",
+      "dataLost": false,
+      "stateUnchanged": true
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "defended": 8
+  }
+}

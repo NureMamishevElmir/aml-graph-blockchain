@@ -1,0 +1,85 @@
+{
+  "lr": {
+    "threshold": 0.9673170773432247,
+    "precision_target_reached_on_val": true,
+    "val": {
+      "f1": 0.8557536466774717,
+      "precision": 0.8211508553654744,
+      "recall": 0.8934010152284264,
+      "pr_auc": 0.7668268782310066,
+      "roc_auc": 0.9695063761579985
+    },
+    "test": {
+      "f1": 0.38077196305943645,
+      "precision": 0.25605095541401274,
+      "recall": 0.7423822714681441,
+      "pr_auc": 0.21434782519428305,
+      "roc_auc": 0.8631932249813263
+    },
+    "train_time_s": 2.6396641731262207,
+    "best_params": {
+      "C": 100.0
+    },
+    "search_time_s": 8.038614273071289
+  },
+  "lightgbm": {
+    "threshold": 0.7953179203828766,
+    "precision_target_reached_on_val": true,
+    "val": {
+      "f1": 0.9763113367174281,
+      "precision": 0.9763113367174281,
+      "recall": 0.9763113367174281,
+      "pr_auc": 0.9930452896151527,
+      "roc_auc": 0.9983195340557831
+    },
+    "test": {
+      "f1": 0.7837301587301587,
+      "precision": 0.8467309753483387,
+      "recall": 0.7294552169898431,
+      "pr_auc": 0.7986957437990121,
+      "roc_auc": 0.9365575084144807
+    },
+    "train_time_s": 3.043957233428955,
+    "best_params": {
+      "num_leaves": 15,
+      "learning_rate": 0.1,
+      "n_estimators": 500,
+      "min_child_samples": 50
+    },
+    "scale_pos_weight": 8.188784395680948,
+    "search_time_s": 68.75282764434814
+  },
+  "graphsage": {
+    "threshold": 0.8850045204162598,
+    "precision_target_reached_on_val": true,
+    "val": {
+      "f1": 0.8823016564952049,
+      "precision": 0.9100719424460432,
+      "recall": 0.856175972927242,
+      "pr_auc": 0.9369992861240121,
+      "roc_auc": 0.9792848696683426
+    },
+    "test": {
+      "f1": 0.6054320987654321,
+      "precision": 0.6507430997876857,
+      "recall": 0.5660203139427517,
+      "pr_auc": 0.5515688068228778,
+      "roc_auc": 0.8794087053509149
+    },
+    "train_time_s": 33.6691951751709,
+    "best_params": {
+      "hidden": 128,
+      "lr": 0.003,
+      "dropout": 0.5,
+      "epochs": 200
+    },
+    "epochs_run": 139,
+    "search_time_s": 195.60795855522156
+  },
+  "_meta": {
+    "seed": 42,
+    "trained_at": "2026-12-06T12:20:39+00:00",
+    "total_time_s": 272.7678530216217,
+    "n_features": 167
+  }
+}

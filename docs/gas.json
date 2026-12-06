@@ -1,0 +1,65 @@
+{
+  "gas": {
+    "deploy:AuditLog": 830446,
+    "deploy:EntityRegistry": 1289339,
+    "deploy:CaseManager": 1556704,
+    "deploy:NaiveRegistry": 560723,
+    "EntityRegistry.setCaseManager": 47673,
+    "AuditLog.grantRole (WRITER)": 51506,
+    "EntityRegistry.grantRole (ORACLE)": 51572,
+    "AuditLog.registerModel": 117581,
+    "EntityRegistry.flagEntity": 132206,
+    "CaseManager.openCase": 139299,
+    "CaseManager.assign": 49302,
+    "EntityRegistry.addEvidence (1-й доказ)": 116904,
+    "EntityRegistry.addEvidence (2-й доказ)": 99804,
+    "CaseManager.escalate": 66734,
+    "CaseManager.returnForRework": 48176,
+    "CaseManager.close": 48975,
+    "CaseManager.reassign": 50157,
+    "CaseManager.setSla": 30152,
+    "OracleManaged.replaceOracle": 54291,
+    "OracleManaged.pause": 29942,
+    "OracleManaged.unpause": 29944,
+    "AuditLog.deactivateModel": 30602
+  },
+  "optimizations": {
+    "before": {
+      "flagEntity": 165817,
+      "addEvidence": 182102,
+      "addEvidence2": 165002
+    },
+    "after": {
+      "flagEntity": 98006,
+      "addEvidence": 116904,
+      "addEvidence2": 99804
+    }
+  },
+  "scenario": {
+    "gas": 653224,
+    "steps": [
+      "EntityRegistry.flagEntity",
+      "CaseManager.openCase",
+      "CaseManager.assign",
+      "EntityRegistry.addEvidence (1-й доказ)",
+      "EntityRegistry.addEvidence (2-й доказ)",
+      "CaseManager.escalate",
+      "CaseManager.close"
+    ],
+    "low": {
+      "gwei": 5,
+      "eth": 0.00326612,
+      "usd": 9.79836
+    },
+    "high": {
+      "gwei": 30,
+      "eth": 0.01959672,
+      "usd": 58.79016000000001
+    }
+  },
+  "assumptions": {
+    "GWEI_LOW": 5,
+    "GWEI_HIGH": 30,
+    "ETH_USD": 3000
+  }
+}

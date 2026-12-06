@@ -1,0 +1,51 @@
+{
+  "n_nodes": 203769,
+  "n_edges": 234355,
+  "n_features_model": 167,
+  "label_counts": {
+    "unknown": 157205,
+    "licit": 42019,
+    "illicit": 4545
+  },
+  "splits": {
+    "train": {
+      "labelled": 26381,
+      "illicit": 2871,
+      "licit": 23510,
+      "illicit_share": 0.1088,
+      "step_min": 1,
+      "step_max": 29
+    },
+    "val": {
+      "labelled": 3513,
+      "illicit": 591,
+      "licit": 2922,
+      "illicit_share": 0.1682,
+      "step_min": 30,
+      "step_max": 34
+    },
+    "test": {
+      "labelled": 16670,
+      "illicit": 1083,
+      "licit": 15587,
+      "illicit_share": 0.065,
+      "step_min": 35,
+      "step_max": 49
+    }
+  },
+  "seed": 42,
+  "steps": {
+    "train": [
+      1,
+      29
+    ],
+    "val": [
+      30,
+      34
+    ],
+    "test": [
+      35,
+      49
+    ]
+  }
+}

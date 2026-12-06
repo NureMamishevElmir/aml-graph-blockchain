@@ -1,0 +1,20 @@
+exp2 noise done
+exp2 dropout done
+exp2 labelflip done
+exp2 windows done
+experiment 2: 111s
+exp3 frac 0.1
+exp3 frac 0.25
+exp3 frac 0.5
+exp3 frac 0.75
+exp3 frac 1.0
+experiment 3: 76s
+exp4 seed 0
+exp4 seed 1
+exp4 seed 2
+exp4 seed 3
+exp4 seed 4
+experiment 4: 40s
+exp5 versions done
+experiment 5: 277s
+total 503s

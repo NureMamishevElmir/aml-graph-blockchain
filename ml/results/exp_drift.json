@@ -1,0 +1,17 @@
+{
+  "share_thr": 0.2,
+  "psi_thr": 0.25,
+  "alert_rate_reference_steps_2_29": 0.17857142857142858,
+  "alert_rate_steps_30_49": 0.6,
+  "alert_rate_30_42": 0.5384615384615384,
+  "alert_rate_43_49": 0.7142857142857143,
+  "mean_share_psi_ref": 0.12318220701454233,
+  "mean_share_psi_30_42": 0.22109626900046062,
+  "mean_share_psi_43_49": 0.2395209580838323,
+  "time_s": 215.05886030197144,
+  "top_features_after_43": {
+    "f138": 7,
+    "f135": 6,
+    "f136": 4
+  }
+}

@@ -1,0 +1,735 @@
+[
+  {
+    "id": "1a",
+    "name": "Підмінені ваги моделі (перший рівень: перевірка SHA-256 у ml.src.scoring)",
+    "defended": true,
+    "behaviour": "Оракул завершився з кодом 1, жодної транзакції (блок 66 → 66); повідомлення: ml.src.scoring.IntegrityError: SHA-256 mismatch for models/lgbm.txt: e0d1aa6195902ffae11df3f7b8b32c2630998a6b8f2838b8196e19cee7c3700e != c6108947ac18ac3ab58c75b6586ac411ebb99d035747cc228aabd8c37a2b4af2",
+    "details": {
+      "exit_code": 1,
+      "error": "ml.src.scoring.IntegrityError: SHA-256 mismatch for models/lgbm.txt: e0d1aa6195902ffae11df3f7b8b32c2630998a6b8f2838b8196e19cee7c3700e != c6108947ac18ac3ab58c75b6586ac411ebb99d035747cc228aabd8c37a2b4af2",
+      "state_before": {
+        "block": 66,
+        "flagCount": 26,
+        "caseCount": 26,
+        "caseOpened_events": 26,
+        "caseOpened_unique": 26,
+        "flagged_events": 26,
+        "flagged_unique": 26
+      },
+      "state_after": {
+        "block": 66,
+        "flagCount": 26,
+        "caseCount": 26,
+        "caseOpened_events": 26,
+        "caseOpened_unique": 26,
+        "flagged_events": 26,
+        "flagged_unique": 26
+      }
+    }
+  },
+  {
+    "id": "1b",
+    "name": "Підмінені ваги моделі (другий рівень: власна перевірка оракула, перший рівень обійдено)",
+    "defended": true,
+    "behaviour": "Код завершення 1, жодної транзакції (блок 66 → 66); повідомлення: oracle.service.ModelIntegrityError: SHA-256 файлу ../../../../../../../AppData/Local/Temp/aml_attA_g3fionls/mlcopy/models/lgbm.txt (e0d1aa6195902ffae11df3f7b8b32c2630998a6b8f2838b8196e19cee7c3700e) не збігається з реєстром",
+    "details": {
+      "exit_code": 1,
+      "error": "oracle.service.ModelIntegrityError: SHA-256 файлу ../../../../../../../AppData/Local/Temp/aml_attA_g3fionls/mlcopy/models/lgbm.txt (e0d1aa6195902ffae11df3f7b8b32c2630998a6b8f2838b8196e19cee7c3700e) не збігається з реєстром",
+      "state_before": {
+        "block": 66,
+        "flagCount": 26,
+        "caseCount": 26,
+        "caseOpened_events": 26,
+        "caseOpened_unique": 26,
+        "flagged_events": 26,
+        "flagged_unique": 26
+      },
+      "state_after": {
+        "block": 66,
+        "flagCount": 26,
+        "caseCount": 26,
+        "caseOpened_events": 26,
+        "caseOpened_unique": 26,
+        "flagged_events": 26,
+        "flagged_unique": 26
+      }
+    }
+  },
+  {
+    "id": "2a",
+    "name": "Модель, якої немає в AuditLog (вагу й реєстр змінено узгоджено)",
+    "defended": true,
+    "behaviour": "Код завершення 1, жодної транзакції; повідомлення: oracle.service.ModelIntegrityError: Модель lightgbm (0xe0d1aa6195902ffae11df3f7b8b32c2630998a6b8f2838b8196e19cee7c3700e) не зареєстрована як чинна в AuditLog",
+    "details": {
+      "exit_code": 1,
+      "error": "oracle.service.ModelIntegrityError: Модель lightgbm (0xe0d1aa6195902ffae11df3f7b8b32c2630998a6b8f2838b8196e19cee7c3700e) не зареєстрована як чинна в AuditLog",
+      "state_before": {
+        "block": 66,
+        "flagCount": 26,
+        "caseCount": 26,
+        "caseOpened_events": 26,
+        "caseOpened_unique": 26,
+        "flagged_events": 26,
+        "flagged_unique": 26
+      },
+      "state_after": {
+        "block": 66,
+        "flagCount": 26,
+        "caseCount": 26,
+        "caseOpened_events": 26,
+        "caseOpened_unique": 26,
+        "flagged_events": 26,
+        "flagged_unique": 26
+      }
+    }
+  },
+  {
+    "id": "2b",
+    "name": "Деактивована адміністратором версія моделі",
+    "defended": true,
+    "behaviour": "Код завершення 1, жодної транзакції; повідомлення: oracle.service.ModelIntegrityError: Модель lightgbm (0xc6108947ac18ac3ab58c75b6586ac411ebb99d035747cc228aabd8c37a2b4af2) не зареєстрована як чинна в AuditLog; GET /api/model показує registeredOnChain=False.",
+    "details": {
+      "exit_code": 1,
+      "error": "oracle.service.ModelIntegrityError: Модель lightgbm (0xc6108947ac18ac3ab58c75b6586ac411ebb99d035747cc228aabd8c37a2b4af2) не зареєстрована як чинна в AuditLog",
+      "api_model_registeredOnChain": false
+    }
+  },
+  {
+    "id": "3",
+    "name": "Повторний запуск оракула для вже оброблюваного кроку",
+    "defended": true,
+    "behaviour": "Перший запуск: 40 транзакцій (позначок 20, справ 20). Два повтори: 0 і 0 нових транзакцій, номер блока не змінився (54 → 54), справ 20, дублікатів подій немає.",
+    "details": {
+      "first": 1.618,
+      "replay_seconds": [
+        0.614,
+        0.614
+      ],
+      "state_after_first": {
+        "block": 54,
+        "flagCount": 20,
+        "caseCount": 20,
+        "caseOpened_events": 20,
+        "caseOpened_unique": 20,
+        "flagged_events": 20,
+        "flagged_unique": 20
+      },
+      "state_after_replays": {
+        "block": 54,
+        "flagCount": 20,
+        "caseCount": 20,
+        "caseOpened_events": 20,
+        "caseOpened_unique": 20,
+        "flagged_events": 20,
+        "flagged_unique": 20
+      }
+    }
+  },
+  {
+    "id": "3b",
+    "name": "Два екземпляри оракула одночасно обробляють один крок",
+    "defended": true,
+    "behaviour": "Нових позначок 6, нових справ 6 (очікувано по 6), дублікатів подій немає; відхилених дублікатів контрактом (tx_failed) у журналі: 1, кодів завершення: [0, 0].",
+    "details": {
+      "state": {
+        "block": 66,
+        "flagCount": 26,
+        "caseCount": 26,
+        "caseOpened_events": 26,
+        "caseOpened_unique": 26,
+        "flagged_events": 26,
+        "flagged_unique": 26
+      },
+      "exit_codes": [
+        0,
+        0
+      ],
+      "tx_failed": [
+        "('execution reverted: Error: VM Exception while processing transaction: reverted with custom error \\'CaseAlreadyOpen(\"0x8ff678a6c546584a6d6eaa1e7416a530918730b267f5d0098a7e03bf0f2ff0df\", 21)\\'', {'message': 'Error: VM Exception while processing transaction: reverted with custom error \\'CaseAlreadyOpen(\"0x8ff678a6c546584a6d6eaa1e7416a530918730b267f5d0098a7e03bf0f2ff0df\", 21)\\'', 'data': '0xbd5351438ff678a6c546584a6d6eaa1e7416a530918730b267f5d0098a7e03bf0f2ff0df0000000000000000000000000000000000000000000000000000000000000015'})"
+      ]
+    }
+  },
+  {
+    "id": "4",
+    "name": "Оракул примусово зупинено посеред кроку й запущено знову",
+    "defended": false,
+    "behaviour": "Дублікатів подій EntityFlagged/CaseOpened немає, відхилених транзакцій при перезапуску немає. крок 43 (зупинка: flag_mined_open_pending): після зупинки 2 позначок / 1 справ, перезапуск надіслав 8 транзакцій, підсумок 6/6; крок 44 (зупинка: tx_in_pool): після зупинки 2 позначок / 1 справ, перезапуск надіслав 8 транзакцій, підсумок 6/6; крок 45 (зупинка: random): після зупинки 2 позначок / 2 справ, перезапуск надіслав 6 транзакцій, підсумок 6/5",
+    "details": {
+      "trials": [
+        {
+          "step": 43,
+          "kill_point": "flag_mined_open_pending",
+          "after_kill": {
+            "flags": 2,
+            "cases": 1
+          },
+          "after_kill_settled": {
+            "flags": 2,
+            "cases": 1
+          },
+          "restart_txs": 8,
+          "restart_failed": 1,
+          "final": {
+            "flags": 6,
+            "cases": 6,
+            "flag_events": 6,
+            "flag_unique": 6,
+            "case_events": 6,
+            "case_unique": 6
+          }
+        },
+        {
+          "step": 44,
+          "kill_point": "tx_in_pool",
+          "after_kill": {
+            "flags": 2,
+            "cases": 1
+          },
+          "after_kill_settled": {
+            "flags": 2,
+            "cases": 1
+          },
+          "restart_txs": 8,
+          "restart_failed": 1,
+          "final": {
+            "flags": 6,
+            "cases": 6,
+            "flag_events": 12,
+            "flag_unique": 12,
+            "case_events": 12,
+            "case_unique": 12
+          }
+        },
+        {
+          "step": 45,
+          "kill_point": "random",
+          "after_kill": {
+            "flags": 2,
+            "cases": 2
+          },
+          "after_kill_settled": {
+            "flags": 2,
+            "cases": 2
+          },
+          "restart_txs": 6,
+          "restart_failed": 1,
+          "final": {
+            "flags": 6,
+            "cases": 5,
+            "flag_events": 18,
+            "flag_unique": 18,
+            "case_events": 17,
+            "case_unique": 17
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "5a",
+    "name": "Завантаження доказу: шлях у імені файлу та обхід каталогу через CID",
+    "defended": true,
+    "behaviour": "Імена з ../, ..\\ та абсолютним шляхом прийнято як звичайні (файл зберігається під CID, ім'я лише в БД): статуси [200, 200, 200]; файлів за межами сховища створено: 0; читання за CID '../../aml.db' → 404/409.",
+    "details": {
+      "uploads": {
+        "traversal_unix": {
+          "status": 200,
+          "body": {
+            "cid": "bafynxtihhmu7duovthdfh2wqlhlmzvfwq7cjeivp6m65euapvz35i2a",
+            "sha256": "0x10b46e486584fba5008c713c87aae1e840b641ba640a11501b50ed1bae431ef3",
+            "size": 22,
+            "encrypted": true
+          }
+        },
+        "traversal_win": {
+          "status": 200,
+          "body": {
+            "cid": "bafy6r6aj3rcrdlyvyt3gfiapnpbn6kpul53jq7gwzluyzjf3e73jbua",
+            "sha256": "0x5857310a21fe997a0c5a65d16fd5fa3ccb6fefb6deec942dd4598e85a337ea98",
+            "size": 21,
+            "encrypted": true
+          }
+        },
+        "absolute": {
+          "status": 200,
+          "body": {
+            "cid": "bafy4ixk64oxrtprjvgwvq2a6iim3g2o3rkuuskqu3c3eex5badwbn7q",
+            "sha256": "0xdabed14bd90fd7c3bb80c5bce1d1fa3f3d8eb52b8dd93690f38f4ff873179d79",
+            "size": 16,
+            "encrypted": true
+          }
+        },
+        "cid_traversal": {
+          "status": [
+            404,
+            409
+          ],
+          "body": [
+            {
+              "error": "NOT_FOUND",
+              "message": "Ресурс не знайдено"
+            },
+            {
+              "error": "DECRYPT_FAILED",
+              "message": "Некоректний CID"
+            }
+          ]
+        }
+      },
+      "escaped_files": []
+    }
+  },
+  {
+    "id": "5b",
+    "name": "Ім'я файлу з кирилицею і керуючими символами при скачуванні (заголовок Content-Disposition)",
+    "defended": false,
+    "behaviour": "Завантаження файлу з кириличним іменем → 200, скачування → 500 ({'error': 'INTERNAL', 'message': 'Внутрішня помилка сервера'}); ім'я з CRLF: завантаження 200, скачування 200, впроваджений заголовок: ні.",
+    "details": {
+      "upload_status": 200,
+      "download_status": 500,
+      "download_body": {
+        "error": "INTERNAL",
+        "message": "Внутрішня помилка сервера"
+      },
+      "crlf_upload_status": 200,
+      "crlf_download_status": 200,
+      "crlf_injected_header": false
+    }
+  },
+  {
+    "id": "5c",
+    "name": "Завантаження завеликого (>25 МБ) і порожнього файлу",
+    "defended": true,
+    "behaviour": "26 МБ → 400 (342 мс), 60 МБ → 400 (428 мс), порожній → 400; великих файлів у сховищі: 0.",
+    "details": {
+      "sizes": {
+        "26MB": {
+          "status": 400,
+          "body": {
+            "error": "FILE_TOO_LARGE",
+            "message": "Файл більший за 25 МБ"
+          },
+          "ms": 342
+        },
+        "60MB": {
+          "status": 400,
+          "body": {
+            "error": "FILE_TOO_LARGE",
+            "message": "Файл більший за 25 МБ"
+          },
+          "ms": 428
+        }
+      },
+      "empty_status": 400
+    }
+  },
+  {
+    "id": "5d",
+    "name": "Завантаження виконуваних/небезпечних типів файлів",
+    "defended": false,
+    "behaviour": "Прийнято небезпечних типів: ['exe_mz', 'elf', 'script_html', 'bat']; легітимні pdf/png прийнято: True. Для прийнятих файлів відповідь скачування: Content-Type application/octet-stream, attachment; filename=\"invoice.exe\".",
+    "details": {
+      "types": {
+        "exe_mz": {
+          "status": 200,
+          "body": "accepted",
+          "download_content_type": "application/octet-stream",
+          "download_disposition": "attachment; filename=\"invoice.exe\""
+        },
+        "elf": {
+          "status": 200,
+          "body": "accepted",
+          "download_content_type": "application/octet-stream",
+          "download_disposition": "attachment; filename=\"tool.bin\""
+        },
+        "script_html": {
+          "status": 200,
+          "body": "accepted",
+          "download_content_type": "application/octet-stream",
+          "download_disposition": "attachment; filename=\"report.html\""
+        },
+        "bat": {
+          "status": 200,
+          "body": "accepted",
+          "download_content_type": "application/octet-stream",
+          "download_disposition": "attachment; filename=\"run.bat\""
+        },
+        "pdf_ok": {
+          "status": 200,
+          "body": "accepted",
+          "download_content_type": "application/octet-stream",
+          "download_disposition": "attachment; filename=\"scan.pdf\""
+        },
+        "png_ok": {
+          "status": 200,
+          "body": "accepted",
+          "download_content_type": "application/octet-stream",
+          "download_disposition": "attachment; filename=\"photo.png\""
+        }
+      }
+    }
+  },
+  {
+    "id": "5e",
+    "name": "Завантаження до неіснуючої справи / некоректний caseId",
+    "defended": false,
+    "behaviour": "inexistent → 404, -1 → 503, 'abc' → 400.",
+    "details": {
+      "cases": {
+        "missing_case": {
+          "status": 404,
+          "body": {
+            "error": "CASE_NOT_FOUND",
+            "message": "Справу 99999 не знайдено"
+          }
+        },
+        "negative": {
+          "status": 503,
+          "body": {
+            "error": "CHAIN_ERROR",
+            "message": "Помилка читання ланцюга: \nABI Not Found!\nFound 1 element(s) named `caseInfo` that accept 1 argument(s).\nThe provided arguments are not valid.\nProvided argument types: (int)\nProvided keyword argument types: {}\n\nTried to find a matching ABI element named `caseInfo`, but encountered the following problems:\nSignature: caseInfo(uint256), type: function\nArgument 1 value `-1` is not compatible with type `uint256`.\n"
+          }
+        },
+        "text": {
+          "status": 400,
+          "body": {
+            "error": "BAD_REQUEST",
+            "message": "Некоректний запит: body.caseId: Input should be a valid integer, unable to parse string as an integer"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "6a",
+    "name": "Підміна/пошкодження шифртексту доказу на диску (біт, обрізання, видалення)",
+    "defended": false,
+    "behaviour": "Змінено байт → 409 (DECRYPT_FAILED), обрізано → 409, порожній → 500, видалено → 404; після відновлення файл віддається цілим: True.",
+    "details": {
+      "bitflip": {
+        "status": 409,
+        "body": {
+          "error": "DECRYPT_FAILED",
+          "message": "Файл пошкоджено або ключ шифрування не збігається"
+        }
+      },
+      "truncated": {
+        "status": 409,
+        "body": {
+          "error": "DECRYPT_FAILED",
+          "message": "Файл пошкоджено або ключ шифрування не збігається"
+        }
+      },
+      "emptied": {
+        "status": 500,
+        "body": {
+          "error": "INTERNAL",
+          "message": "Внутрішня помилка сервера"
+        }
+      },
+      "deleted": {
+        "status": 404,
+        "body": {
+          "error": "FILE_NOT_FOUND",
+          "message": "Файл із таким CID не знайдено"
+        }
+      },
+      "swap": {
+        "status": 200,
+        "served_other_document": true,
+        "body": "200, Another document B: unrelated",
+        "verify_after_download": {
+          "status": 200,
+          "ok": false
+        }
+      },
+      "restored": {
+        "status": 200,
+        "intact": true
+      }
+    }
+  },
+  {
+    "id": "6b",
+    "name": "Заміна шифртексту доказу A на шифртекст іншого доказу B (той самий ключ)",
+    "defended": false,
+    "behaviour": "API віддав чужий документ зі статусом 200 без жодного попередження; розбіжність виявляє лише перевірка цілісності проти ланцюга (POST /api/evidence/verify → ok=False).",
+    "details": {
+      "status": 200,
+      "served_other_document": true,
+      "body": "200, Another document B: unrelated",
+      "verify_after_download": {
+        "status": 200,
+        "ok": false
+      }
+    }
+  },
+  {
+    "id": "7",
+    "name": "Аномальні вхідні ознаки (NaN, ±inf, 1e30) на шляху оцінювання оракула",
+    "defended": false,
+    "behaviour": "Код завершення 1 (крах: так); позначено аномальних вузлів 0 з 8; не скінченних оцінок 8. nan_all: p=NaN, inf_one: p=NaN, neg_inf_one: p=NaN, huge_all: p=NaN, huge_one: p=NaN, zeros_all: p=NaN, nan_one: p=NaN, neg_huge_all: p=NaN",
+    "details": {
+      "exit_code": 1,
+      "injected": [
+        {
+          "txId": 12537161,
+          "kind": "nan_all",
+          "base_prob": 3.1640955441396835e-12,
+          "prob_after_injection": null,
+          "flagged_on_chain": false
+        },
+        {
+          "txId": 19210463,
+          "kind": "inf_one",
+          "base_prob": 5.014903775049325e-12,
+          "prob_after_injection": null,
+          "flagged_on_chain": false
+        },
+        {
+          "txId": 14952222,
+          "kind": "neg_inf_one",
+          "base_prob": 5.4231296858623116e-12,
+          "prob_after_injection": null,
+          "flagged_on_chain": false
+        },
+        {
+          "txId": 14950377,
+          "kind": "huge_all",
+          "base_prob": 5.531166328320291e-12,
+          "prob_after_injection": null,
+          "flagged_on_chain": false
+        },
+        {
+          "txId": 6243943,
+          "kind": "huge_one",
+          "base_prob": 7.2699716693645786e-12,
+          "prob_after_injection": null,
+          "flagged_on_chain": false
+        },
+        {
+          "txId": 6629462,
+          "kind": "zeros_all",
+          "base_prob": 1.0277219949381841e-11,
+          "prob_after_injection": null,
+          "flagged_on_chain": false
+        },
+        {
+          "txId": 195436934,
+          "kind": "nan_one",
+          "base_prob": 1.0490106699981769e-11,
+          "prob_after_injection": null,
+          "flagged_on_chain": false
+        },
+        {
+          "txId": 37710737,
+          "kind": "neg_huge_all",
+          "base_prob": 1.0887216164321464e-11,
+          "prob_after_injection": null,
+          "flagged_on_chain": false
+        }
+      ],
+      "stderr_tail": "^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\emami\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sklearn\\utils\\validation.py\", line 169, in _assert_all_finite_element_wise\n    raise ValueError(msg_err)\nValueError: Input X contains infinity or a value too large for dtype('float32').\n",
+      "state_before": {
+        "block": 66,
+        "flagCount": 26,
+        "caseCount": 26,
+        "caseOpened_events": 26,
+        "caseOpened_unique": 26,
+        "flagged_events": 26,
+        "flagged_unique": 26
+      },
+      "state_after": {
+        "block": 66,
+        "flagCount": 26,
+        "caseCount": 26,
+        "caseOpened_events": 26,
+        "caseOpened_unique": 26,
+        "flagged_events": 26,
+        "flagged_unique": 26
+      },
+      "oracle_result": ""
+    }
+  },
+  {
+    "id": "8a",
+    "name": "Сховище доказів недоступне (каталог перейменовано)",
+    "defended": false,
+    "behaviour": "Під час збою: завантаження → 500 INTERNAL, скачування наявного → 404 FILE_NOT_FOUND, картка справи → 200, health → 200. Після відновлення: скачування → 200 (вміст збережено: True), нове завантаження → 200.",
+    "details": {
+      "upload_during": [
+        500,
+        {
+          "error": "INTERNAL",
+          "message": "Внутрішня помилка сервера"
+        }
+      ],
+      "download_during": [
+        404,
+        {
+          "error": "FILE_NOT_FOUND",
+          "message": "Файл із таким CID не знайдено"
+        }
+      ],
+      "card_during": 200,
+      "download_after": 200,
+      "upload_after": 200,
+      "data_lost": false
+    }
+  },
+  {
+    "id": "8b",
+    "name": "Ланцюг недоступний (вузол не відповідає): відповіді API і збереження даних",
+    "defended": true,
+    "behaviour": "503 повернули: ['audit', 'audit_models', 'upload', 'verify', 'oracle_run']; решта: {'health': 200, 'cases_list': 200, 'case_card': 200, 'decision': 200, 'model': 200} (читання з кеша БД). Жодного 500/зависання (найдовший відгук 6337 мс). Після відновлення вузла: health={'status': 'ok', 'chain': True, 'db': True, 'model': 'lightgbm'}, кеш справ без змін (3 справ), картка справи ідентична: True.",
+    "details": {
+      "endpoints": {
+        "health": {
+          "status": 200,
+          "body": "json",
+          "ms": 2302
+        },
+        "cases_list": {
+          "status": 200,
+          "body": [
+            {
+              "id": 3,
+              "txId": "94569181",
+              "txHash": "0x431a1634cf7c3b6857f1063ac99460c9a22222d68027d82c4dbc74350a75854e",
+              "status": "Opened",
+              "analyst": null,
+              "scoreBp": 10000,
+              "openedAt": 1796562549,
+              "openTx": "0xa1d682a22515c7ffdfd7abc18ff0b4b75d92a1d9dee5c1ea2379daa6b24cbad3"
+            },
+            {
+              "id": 2,
+              "txId": "94568975",
+              "txHash": "0x4b6a8ff49a28628f07f50433dba73934f5084918b1265a0bb185ffb9b68d255a",
+              "status": "Opened",
+              "analyst": null,
+              "scoreBp": 10000,
+              "openedAt": 1796562547,
+              "openTx": "0xa60a976b7bc93da96b1c7f49cf297bcaa5232277c95c42d72c0f94f954a7393a"
+            },
+            {
+              "id": 1,
+              "txId": "94315320",
+              "txHash": "0x59a4a61ba49654f7e23e8e74817be935271a0455a0d7a26decdb533085d82a9e",
+              "status": "Opened",
+              "analyst": null,
+              "scoreBp": 10000,
+              "openedAt": 1796562545,
+              "openTx": "0xbe377ab76622b4c4ca047e674508dd5329c66ae563d0e02596857d3450797cca"
+            }
+          ],
+          "ms": 2294
+        },
+        "case_card": {
+          "status": 200,
+          "body": "json",
+          "ms": 6167
+        },
+        "decision": {
+          "status": 200,
+          "body": "json",
+          "ms": 2391
+        },
+        "audit": {
+          "status": 503,
+          "body": {
+            "error": "CHAIN_UNAVAILABLE",
+            "message": "Вузол блокчейну недоступний"
+          },
+          "ms": 4344
+        },
+        "audit_models": {
+          "status": 503,
+          "body": {
+            "error": "CHAIN_UNAVAILABLE",
+            "message": "Вузол блокчейну недоступний"
+          },
+          "ms": 4338
+        },
+        "model": {
+          "status": 200,
+          "body": "json",
+          "ms": 6337
+        },
+        "upload": {
+          "status": 503,
+          "body": {
+            "error": "CHAIN_UNAVAILABLE",
+            "message": "Вузол блокчейну недоступний"
+          },
+          "ms": 4306
+        },
+        "verify": {
+          "status": 503,
+          "body": {
+            "error": "CHAIN_UNAVAILABLE",
+            "message": "Вузол блокчейну недоступний"
+          },
+          "ms": 4296
+        },
+        "oracle_run": {
+          "status": 503,
+          "body": {
+            "error": "ORACLE_FAILED",
+            "message": "Оракул не зміг обробити крок: HTTPConnectionPool(host='127.0.0.1', port=9847): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=9847): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение\"))"
+          },
+          "ms": 2300
+        }
+      }
+    }
+  },
+  {
+    "id": "8c",
+    "name": "Оракул: ланцюг зникає на 6 с посеред кроку (блок 1 с)",
+    "defended": true,
+    "behaviour": "Код завершення 0; повторів надсилання (tx_retry) 1; нових позначок 4, справ 4 (очікувано по 4), дублікатів немає.",
+    "details": {
+      "retries": [
+        "HTTPConnectionPool(host='127.0.0.1', port=9847): Max retries exceeded with url: / (Caused "
+      ],
+      "state": {
+        "block": 38,
+        "flagCount": 7,
+        "caseCount": 7,
+        "caseOpened_events": 7,
+        "caseOpened_unique": 7,
+        "flagged_events": 7,
+        "flagged_unique": 7
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "id": "8d",
+    "name": "Оракул: ланцюг недоступний довше за бюджет повторів, потім перезапуск кроку",
+    "defended": true,
+    "behaviour": "Перший процес завершився з кодом 1 (oracle.txsender.NetworkExhausted: Мережеві повтори вичерпано: HTTPConnectionPool(host='127.0.0.1', port=9847): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPConnection(host='127.); стан після збою: позначок 1, справ 1; перезапуск дописав решту (нових транзакцій 6); підсумок: позначок 4, справ 4, дублікатів немає.",
+    "details": {
+      "partial": {
+        "block": 62,
+        "flagCount": 8,
+        "caseCount": 8,
+        "caseOpened_events": 8,
+        "caseOpened_unique": 8,
+        "flagged_events": 8,
+        "flagged_unique": 8
+      },
+      "final": {
+        "block": 74,
+        "flagCount": 11,
+        "caseCount": 11,
+        "caseOpened_events": 11,
+        "caseOpened_unique": 11,
+        "flagged_events": 11,
+        "flagged_unique": 11
+      },
+      "error": "oracle.txsender.NetworkExhausted: Мережеві повтори вичерпано: HTTPConnectionPool(host='127.0.0.1', port=9847): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPConnection(host='127.",
+      "restart_txs": 6
+    }
+  }
+]

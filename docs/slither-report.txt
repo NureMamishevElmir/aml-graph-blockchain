@@ -1,0 +1,39 @@
+'npx hardhat clean' running (wd: C:\Users\emami\Desktop\ХНУРЕ\2026-2027 осінь\Блокчейн\ЛР\aml-graph-blockchain)
+'npx hardhat clean --global' running (wd: C:\Users\emami\Desktop\ХНУРЕ\2026-2027 осінь\Блокчейн\ЛР\aml-graph-blockchain)
+Problem executing hardhat: ◇ injected env (0) from .env
+◇ injected env (0) from .env
+
+'npx hardhat compile --force' running (wd: C:\Users\emami\Desktop\ХНУРЕ\2026-2027 осінь\Блокчейн\ЛР\aml-graph-blockchain)
+
+Detector: uninitialized-state
+EntityRegistry._evidence (contracts/EntityRegistry.sol#51) is never initialized. It is used in:
+	- EntityRegistry.addEvidence(uint256,string,bytes32) (contracts/EntityRegistry.sol#135-146)
+	- EntityRegistry.evidenceCount(uint256) (contracts/EntityRegistry.sol#174-176)
+	- EntityRegistry.evidenceAt(uint256,uint256) (contracts/EntityRegistry.sol#181-183)
+	- EntityRegistry.verifyEvidence(uint256,uint256,bytes32) (contracts/EntityRegistry.sol#189-191)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#uninitialized-state-variables
+
+Detector: incorrect-equality
+CaseManager.getCase(uint256) (contracts/CaseManager.sol#209-212) uses a dangerous strict equality:
+	- _cases[caseId].status == Status.None (contracts/CaseManager.sol#210)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+
+Detector: unused-return
+EntityRegistry.addEvidence(uint256,string,bytes32) (contracts/EntityRegistry.sol#135-146) ignores return value by (status,analyst,None) = caseManager.caseInfo(caseId) (contracts/EntityRegistry.sol#136)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+
+Detector: timestamp
+CaseManager.reassign(uint256,address) (contracts/CaseManager.sol#143-155) uses timestamp for comparisons
+	Dangerous comparisons:
+	- ! _isOverdue(c) && hasRole(ANALYST_ROLE,c.analyst) (contracts/CaseManager.sol#146)
+CaseManager.getCase(uint256) (contracts/CaseManager.sol#209-212) uses timestamp for comparisons
+	Dangerous comparisons:
+	- _cases[caseId].status == Status.None (contracts/CaseManager.sol#210)
+CaseManager.isOverdue(uint256) (contracts/CaseManager.sol#222-225) uses timestamp for comparisons
+	Dangerous comparisons:
+	- c.status == Status.InProgress && _isOverdue(c) (contracts/CaseManager.sol#224)
+CaseManager._isOverdue(CaseManager.Case) (contracts/CaseManager.sol#232-234) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > uint256(c.assignedAt) + slaSeconds (contracts/CaseManager.sol#233)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+. analyzed (17 contracts with 81 detectors), 7 result(s) found

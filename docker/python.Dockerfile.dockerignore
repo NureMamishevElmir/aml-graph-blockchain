@@ -1,0 +1,12 @@
+*
+!requirements.txt
+!api
+!oracle
+!ml/__init__.py
+!ml/src
+**/__pycache__
+**/*.pyc
+api/storage/*
+api/tests
+oracle/tests
+oracle/logs/*

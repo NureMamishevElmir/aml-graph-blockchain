@@ -1,0 +1,88 @@
+[
+  {
+    "mode": "auto",
+    "users": 50,
+    "repeats": 5,
+    "throughput_mean": 140.18511887763432,
+    "throughput_sd": 3.686433468100841,
+    "flows_per_s_mean": 17.52313985970429,
+    "p50_ms_mean": 55.12872999970568,
+    "p50_ms_sd": 7.677409880858154,
+    "p95_ms_mean": 1343.2801139998996,
+    "p95_ms_sd": 63.6264912018419,
+    "p99_ms_mean": 1917.4195188010267,
+    "p99_ms_sd": 49.64297509428216,
+    "flow_p50_ms_mean": 1894.4255400005204,
+    "error_rate_mean": 0.0,
+    "errors_total": 0,
+    "ops_total": 2000,
+    "wall_s_mean": 2.854926840000553,
+    "component_ms_mean_per_run": {
+      "api_read_ms": 58026.402460013196,
+      "api_upload_ms": 8814.094920000935,
+      "chain_sign_ms": 681.9855399880907,
+      "chain_send_ms": 10075.233719985408,
+      "chain_wait_ms": 6408.8915800108225
+    },
+    "cpu_s_mean_per_run": {
+      "node": 0.771875,
+      "api": 2.7125,
+      "loadgen": 1.765625
+    },
+    "by_op_mean_ms": {
+      "cases_mine": 110.30355080011941,
+      "assign": 495.16890239997883,
+      "case_card": 902.8895092000457,
+      "decision": 63.66907920007361,
+      "evidence_upload": 176.2818984000187,
+      "addEvidence": 35.55679760001658,
+      "escalate": 21.213737200014293,
+      "case_card2": 83.66591000002518
+    },
+    "error_kinds": {}
+  },
+  {
+    "mode": "auto",
+    "users": 200,
+    "repeats": 5,
+    "throughput_mean": 107.63537650424134,
+    "throughput_sd": 8.162992177615218,
+    "flows_per_s_mean": 13.457358099571561,
+    "p50_ms_mean": 777.7961700005108,
+    "p50_ms_sd": 39.74364654380886,
+    "p95_ms_mean": 5988.593695999625,
+    "p95_ms_sd": 624.170058001144,
+    "p99_ms_mean": 6994.081302399602,
+    "p99_ms_sd": 614.9592262483811,
+    "flow_p50_ms_mean": 12345.021710000947,
+    "error_rate_mean": 0.00025,
+    "errors_total": 2,
+    "ops_total": 8000,
+    "wall_s_mean": 14.935306120000314,
+    "component_ms_mean_per_run": {
+      "api_read_ms": 789044.0576000008,
+      "api_upload_ms": 264631.78714001476,
+      "chain_sign_ms": 2771.425119991909,
+      "chain_send_ms": 573515.5953200032,
+      "chain_wait_ms": 378235.16163996974
+    },
+    "cpu_s_mean_per_run": {
+      "node": 3.065625,
+      "api": 10.909375,
+      "loadgen": 14.0875
+    },
+    "by_op_mean_ms": {
+      "cases_mine": 489.5510478999822,
+      "assign": 5205.621150000014,
+      "case_card": 1452.2746328999929,
+      "decision": 1079.5939523000088,
+      "evidence_upload": 1323.158935700074,
+      "addEvidence": 1005.0584984999405,
+      "escalate": 552.1456339999859,
+      "case_card2": 918.2610578939546
+    },
+    "error_kinds": {
+      "RemoteProtocolError": 2
+    }
+  }
+]
