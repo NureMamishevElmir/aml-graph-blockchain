@@ -19,6 +19,7 @@ def masks(nodes):
     return D.split_masks(nodes)
 
 
+@pytest.mark.data  # потрібні набір Elliptic і навчені моделі, яких немає в репозиторії
 def test_split_has_no_temporal_leakage(nodes, masks):
     s = nodes["step"].to_numpy()
     assert s[masks["train"]].max() < s[masks["val"]].min()
@@ -26,18 +27,21 @@ def test_split_has_no_temporal_leakage(nodes, masks):
     assert s[masks["train"]].max() == C.TRAIN_STEPS[1] and s[masks["test"]].max() == C.TEST_STEPS[1]
 
 
+@pytest.mark.data  # потрібні набір Elliptic і навчені моделі, яких немає в репозиторії
 def test_splits_are_disjoint_and_labelled_only(nodes, masks):
     assert not (masks["train"] & masks["val"]).any() and not (masks["val"] & masks["test"]).any()
     for m in masks.values():
         assert (nodes["label"].to_numpy()[m] != C.LABEL_UNKNOWN).all()
 
 
+@pytest.mark.data  # потрібні набір Elliptic і навчені моделі, яких немає в репозиторії
 def test_features_exclude_time_step_and_include_degrees(nodes):
     cols = D.feature_columns(nodes)
     assert "step" not in cols and "txId" not in cols and "label" not in cols
     assert cols[-2:] == ["in_deg", "out_deg"] and len(cols) == 167
 
 
+@pytest.mark.data  # потрібні набір Elliptic і навчені моделі, яких немає в репозиторії
 def test_edges_stay_inside_one_time_step(nodes):
     e = D.load_edges()
     s = nodes["step"].to_numpy()
@@ -45,6 +49,7 @@ def test_edges_stay_inside_one_time_step(nodes):
     assert len(e) == 234355
 
 
+@pytest.mark.data  # потрібні набір Elliptic і навчені моделі, яких немає в репозиторії
 def test_scaler_is_fit_on_train_labelled_rows_only(nodes, masks):
     X = D.get_matrix(nodes)
     sc = D.fit_scaler(X, masks["train"])
@@ -52,6 +57,7 @@ def test_scaler_is_fit_on_train_labelled_rows_only(nodes, masks):
     assert not np.allclose(sc.mean_, X.astype(np.float64).mean(0), rtol=1e-6, atol=1e-8)
 
 
+@pytest.mark.data  # потрібні набір Elliptic і навчені моделі, яких немає в репозиторії
 def test_saved_scaler_matches_train_statistics(nodes, masks):
     import joblib
     sc = joblib.load(C.MODELS_DIR / "scaler.joblib")
@@ -70,6 +76,7 @@ def test_threshold_selection_respects_precision_target():
     assert not ok2
 
 
+@pytest.mark.data  # потрібні набір Elliptic і навчені моделі, яких немає в репозиторії
 def test_training_is_deterministic_for_same_seed(nodes, masks):
     import lightgbm as lgb
     from sklearn.linear_model import LogisticRegression
@@ -86,6 +93,7 @@ def test_training_is_deterministic_for_same_seed(nodes, masks):
     np.testing.assert_array_equal(p1, p2)
 
 
+@pytest.mark.data  # потрібні набір Elliptic і навчені моделі, яких немає в репозиторії
 def test_graphsage_training_is_deterministic(nodes, masks):
     sub = np.where(nodes["step"].to_numpy() <= 34)[0]
     X = D.get_matrix(nodes)[sub]
@@ -103,6 +111,7 @@ def test_graphsage_training_is_deterministic(nodes, masks):
     np.testing.assert_allclose(outs[0], outs[1], rtol=0, atol=1e-6)
 
 
+@pytest.mark.data  # потрібні набір Elliptic і навчені моделі, яких немає в репозиторії
 def test_registry_hashes_match_files():
     reg = S.load_registry()
     assert {e["name"] for e in reg} == {"lr", "lightgbm", "graphsage"}
@@ -112,18 +121,21 @@ def test_registry_hashes_match_files():
         assert e["f1_bp"] == int(round(e["f1_test"] * 10000)) and e["seed"] == 42
 
 
+@pytest.mark.data  # потрібні набір Elliptic і навчені моделі, яких немає в репозиторії
 def test_tampered_hash_is_rejected():
     e = S.load_registry()[0]
     with pytest.raises(S.IntegrityError):
         S._verify(e["file"], "0" * 64)
 
 
+@pytest.mark.data  # потрібні набір Elliptic і навчені моделі, яких немає в репозиторії
 def test_best_model_has_highest_test_f1():
     best = S.load_best_model()
     assert best["f1_test"] == max(e["f1_test"] for e in S.load_registry())
     assert best["model"] is not None
 
 
+@pytest.mark.data  # потрібні набір Elliptic і навчені моделі, яких немає в репозиторії
 def test_score_step_shape_and_probability_range(nodes):
     step = 40
     df = S.score_step(step)
@@ -133,6 +145,7 @@ def test_score_step_shape_and_probability_range(nodes):
     assert df["prob"].between(0, 1).all() and df["prob"].notna().all()
 
 
+@pytest.mark.data  # потрібні набір Elliptic і навчені моделі, яких немає в репозиторії
 def test_graphsage_step_scores_equal_full_graph_scores(nodes):
     full = S.predict_all("graphsage")
     step = 36
@@ -142,12 +155,14 @@ def test_graphsage_step_scores_equal_full_graph_scores(nodes):
     np.testing.assert_allclose(df.loc[nodes["txId"].to_numpy()[rows]].to_numpy(), ref, atol=1e-5)
 
 
+@pytest.mark.data  # потрібні набір Elliptic і навчені моделі, яких немає в репозиторії
 def test_input_hash_is_stable_and_step_specific():
     h1, h2 = S.input_hash(40), S.input_hash(40)
     assert h1 == h2 and len(h1) == 64 and int(h1, 16) >= 0
     assert S.input_hash(41) != h1
 
 
+@pytest.mark.data  # потрібні набір Elliptic і навчені моделі, яких немає в репозиторії
 def test_explain_returns_sorted_top_k(nodes):
     tx = int(nodes.loc[nodes["step"] == 40, "txId"].iloc[0])
     ex = S.explain(tx, k=5)
@@ -156,6 +171,7 @@ def test_explain_returns_sorted_top_k(nodes):
     assert mags == sorted(mags, reverse=True)
 
 
+@pytest.mark.data  # потрібні набір Elliptic і навчені моделі, яких немає в репозиторії
 def test_neighbors_orders_are_nested(nodes):
     e = D.load_edges()
     deg = np.bincount(e.ravel(), minlength=len(nodes))
