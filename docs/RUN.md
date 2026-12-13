@@ -10,8 +10,9 @@ docker compose up --build
 `ml/models/registry.json`), `db` (PostgreSQL 16), `api` (:8000, документація `/docs`), `oracle` (режим `watch`),
 `frontend` (:5173, збірка з `./frontend`). Потрібні змонтовані `data/elliptic/*.csv` і `ml/models/`
 (`registry.json` з навчання). Запуск кроку: `curl -X POST "http://localhost:8000/api/oracle/run?step=43"`.
-Секрети (`EVIDENCE_KEY`, `ORACLE_PRIVATE_KEY`, `PINATA_JWT`) беруться із середовища або файлу `.env`; без них
-працюють локальні тестові значення. Вузол Hardhat не зберігає стан між запусками: при перезапуску `chain`
+Секрети (`EVIDENCE_KEY`, `PINATA_JWT`) беруться із середовища або файлу `.env`; без них працюють локальні тестові
+значення. Оракул у Docker підписує транзакції акаунтом №1 Hardhat; інший ключ задається змінною
+`DOCKER_ORACLE_PRIVATE_KEY` (не `ORACLE_PRIVATE_KEY`, щоб ключ для Sepolia з `.env` не потрапив у локальну мережу). Вузол Hardhat не зберігає стан між запусками: при перезапуску `chain`
 контейнер `deploy` потрібно виконати знову (`docker compose up deploy`).
 
 ## Вручну (розробка)

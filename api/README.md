@@ -15,7 +15,7 @@ python -m uvicorn api.main:app --port 8000            # з кореня репо
 ```
 
 Кореневий `.env` підхоплюється автоматично (`.env.example` — шаблон). За замовчуванням БД — SQLite
-`data/aml.db`; для PostgreSQL задайте `DATABASE_URL=postgresql://aml:aml@host:5432/aml`.
+`data/aml.db`; для PostgreSQL задайте `DATABASE_URL=postgresql+psycopg2://aml:aml@host:5432/aml`.
 
 ## Змінні середовища
 

@@ -1,13 +1,14 @@
 # Запуск усієї системи однією командою:  docker compose up --build
 # Порти: інтерфейс 5173, API 8000 (/docs), вузол Hardhat 8545, PostgreSQL 5432.
 x-python-env: &python-env
-  DATABASE_URL: postgresql://aml:aml@db:5432/aml
+  DATABASE_URL: postgresql+psycopg2://aml:aml@db:5432/aml
   RPC_URL: http://chain:8545
   PUBLIC_RPC_URL: http://localhost:8545
   PUBLIC_API_URL: http://localhost:8000
   NETWORK: docker
   EVIDENCE_KEY: ${EVIDENCE_KEY:-}
-  ORACLE_PRIVATE_KEY: ${ORACLE_PRIVATE_KEY:-}
+  # окрема змінна: ключ оракула для Sepolia з .env не потрапляє в локальну мережу Docker
+  ORACLE_PRIVATE_KEY: ${DOCKER_ORACLE_PRIVATE_KEY:-}
   PINATA_JWT: ${PINATA_JWT:-}
   FLAG_THRESHOLD: ${FLAG_THRESHOLD:-}
   MAX_CASES_PER_STEP: ${MAX_CASES_PER_STEP:-20}
@@ -32,6 +33,7 @@ services:
 
   deploy:
     image: aml-chain
+    pull_policy: never
     depends_on:
       chain:
         condition: service_healthy
@@ -92,10 +94,9 @@ services:
       retries: 30
 
   oracle:
-    build:
-      context: .
-      dockerfile: docker/python.Dockerfile
+    # той самий образ, що й api (збирається один раз, щоб паралельна збірка не конфліктувала)
     image: aml-python
+    pull_policy: never
     command: ["python", "-m", "oracle.main", "watch"]
     environment: *python-env
     volumes:
