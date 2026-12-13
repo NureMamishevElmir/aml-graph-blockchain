@@ -23,12 +23,14 @@ jobs:
         with:
           name: coverage
           path: coverage/
-      - name: Slither
-        uses: crytic/slither-action@v0.4.0
+      # Slither ставимо напряму: slither-action бачить requirements.txt у корені й намагається
+      # встановити його в Python 3.9, де потрібних версій пакетів немає
+      - uses: actions/setup-python@v5
         with:
-          fail-on: none
-          slither-args: --filter-paths "node_modules|baseline|mocks" --exclude-informational
-          node-version: 22
+          python-version: "3.12"
+      - run: pip install slither-analyzer
+      - name: Slither
+        run: slither . --filter-paths "node_modules|baseline|mocks" --exclude-informational --fail-none
 
   python:
     runs-on: ubuntu-latest
