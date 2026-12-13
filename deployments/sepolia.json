@@ -1,0 +1,25 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployer": "0xC7f637A00CfB17f25113Fe1F84E8F33eC89b2C4B",
+  "AuditLog": "0xFC54097ECFd58EeEADf4Dc82e4a6fF80D6aEBeDD",
+  "EntityRegistry": "0x716efAaD46737D014310c6eDE124844dc5F3558E",
+  "CaseManager": "0x2EB6b82B66471a879E4A521Aa8ef55379C786F17",
+  "blocks": {
+    "AuditLog": 12330089,
+    "EntityRegistry": 12330090,
+    "CaseManager": 12330091
+  },
+  "gas": {
+    "AuditLog": "5672860",
+    "EntityRegistry": "8942439",
+    "CaseManager": "10802264",
+    "setCaseManager": "129693",
+    "grantWriter(EntityRegistry)": "133526",
+    "grantWriter(CaseManager)": "133526",
+    "grantOracle(EntityRegistry)": "133592",
+    "grantOracle(CaseManager)": "133505",
+    "grantSupervisor": "133505",
+    "grantAnalyst#1": "133505"
+  }
+}

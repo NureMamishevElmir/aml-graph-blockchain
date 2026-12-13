@@ -61,11 +61,17 @@ fig.tight_layout(); fig.savefig(F / "latency_hist_2s.png", dpi=150); plt.close(f
 fig, ax = plt.subplots(figsize=(9, 5))
 x = range(len(OPS))
 a = nets["Локальна мережа, блок кожні 2 с"]; c = nets["Централізований сервер (HTTP + SQLite)"]
-ax.bar([i - 0.2 for i in x], [st.mean(a[o]) for o in OPS], 0.4, yerr=[st.stdev(a[o]) for o in OPS], label="Блокчейн (блок 2 с)", color="#c0504d")
-ax.bar([i + 0.2 for i in x], [st.mean(c[o]) for o in OPS], 0.4, yerr=[st.stdev(c[o]) for o in OPS], label="Централізований", color="#4f9d4f")
+series = [(a, "Блокчейн (блок 2 с)", "#c0504d"), (c, "Централізований", "#4f9d4f")]
+if "Sepolia" in nets:
+    series.insert(0, (nets["Sepolia"], "Sepolia", "#7b5ea7"))
+wd = 0.8 / len(series)
+for k, (d, lab, col) in enumerate(series):
+    off = (k - (len(series) - 1) / 2) * wd
+    ax.bar([i + off for i in x], [st.mean(d[o]) for o in OPS], wd, yerr=[st.stdev(d[o]) if len(d[o]) > 1 else 0 for o in OPS], label=lab, color=col)
 ax.set_xticks(list(x)); ax.set_xticklabels(OPS, rotation=15)
 ax.set_yscale("log"); ax.set_ylabel("Середня затримка, мс (лог. шкала)")
-ax.set_title("Затримка по операціях"); ax.legend(); ax.grid(axis="y", alpha=0.3)
+ax.set_title("Затримка по операціях")
+ax.set_ylim(bottom=1); ax.legend(); ax.grid(axis="y", alpha=0.3)
 fig.tight_layout(); fig.savefig(F / "latency_by_op.png", dpi=150); plt.close(fig)
 
 # 4. газ від кількості записів і від довжини CID

@@ -85,8 +85,10 @@ export async function runScenario(verbose = true) {
   await step("6. close(true) (керівник)", cases.connect(supervisor).close(caseId, true));
 
   // історія з ланцюга без бекенду
-  const events = await audit.queryFilter(audit.filters.ActionLogged(undefined, undefined, caseId));
-  const flagEv = await audit.queryFilter(audit.filters.ActionLogged(undefined, undefined, BigInt(txHash)));
+  // від блоку розгортання AuditLog: публічні RPC (Infura) обмежують діапазон eth_getLogs
+  const fromBlock = dep.blocks?.AuditLog ?? 0;
+  const events = await audit.queryFilter(audit.filters.ActionLogged(undefined, undefined, caseId), fromBlock);
+  const flagEv = await audit.queryFilter(audit.filters.ActionLogged(undefined, undefined, BigInt(txHash)), fromBlock);
   log(`\n  Історія справи #${caseId} з ActionLogged:`);
   for (const e of [...flagEv, ...events]) {
     log(`    ${NAMES[e.args.action] ?? e.args.action}  актор ${e.args.actor}  блок ${e.blockNumber}`);
