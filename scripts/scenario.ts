@@ -38,9 +38,11 @@ export async function runScenario(verbose = true) {
   }
   const { audit, registry, cases } = await attach(dep);
 
-  const oracle = wallet(process.env.ORACLE_PRIVATE_KEY, signers[1]);
-  const supervisor = wallet(process.env.SUPERVISOR_PRIVATE_KEY, signers[2]);
-  const analyst = wallet(process.env.ANALYST_PRIVATE_KEY, signers[3]);
+  // ключі з .env потрібні лише в Sepolia; локально ролі мають акаунти Hardhat
+  const key = (name: string) => (local ? undefined : process.env[name]);
+  const oracle = wallet(key("ORACLE_PRIVATE_KEY"), signers[1]);
+  const supervisor = wallet(key("SUPERVISOR_PRIVATE_KEY"), signers[2]);
+  const analyst = wallet(key("ANALYST_PRIVATE_KEY"), signers[3]);
 
   // версія моделі
   const models = readModelRegistry();

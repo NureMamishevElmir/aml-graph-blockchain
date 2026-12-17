@@ -16,3 +16,4 @@ frontend/dist/
 deployments/localhost.json
 deployments/docker.json
 deployments/docker.json
+deployments/itest.json

@@ -24,6 +24,9 @@ pytestmark = pytest.mark.integration
 PORT = 8547
 URL = f"http://127.0.0.1:{PORT}"
 CONFIG = "docker/hardhat.itest.config.ts"
+# ключі Sepolia з .env не повинні потрапити в локальну мережу: там ролі мають акаунти Hardhat
+SEPOLIA_KEYS = ("DEPLOYER_PRIVATE_KEY", "ADMIN_PRIVATE_KEY", "ORACLE_PRIVATE_KEY", "SUPERVISOR_PRIVATE_KEY",
+                "ANALYST_PRIVATE_KEY")
 
 
 def _port_free() -> bool:
@@ -57,7 +60,7 @@ def node(tmp_path_factory):
         else:
             pytest.skip("вузол Hardhat не запустився")
         accounts = w3.eth.accounts
-        env = {**os.environ, "HARDHAT_URL": URL, "ORACLE_ADDRESS": accounts[1], "SUPERVISOR_ADDRESS": accounts[2],
+        env = {**os.environ, **{k: "" for k in SEPOLIA_KEYS}, "HARDHAT_URL": URL, "ORACLE_ADDRESS": accounts[1], "SUPERVISOR_ADDRESS": accounts[2],
                "ANALYST_ADDRESSES": f"{accounts[3]},{accounts[4]}"}
         r = subprocess.run([npx, "hardhat", "--config", CONFIG, "run", "scripts/deploy.ts", "--network", "itest"],
                            cwd=ROOT, env=env, capture_output=True, text=True, timeout=180)
@@ -74,6 +77,8 @@ def stack(node, tmp_path, monkeypatch):
     monkeypatch.setenv("ORACLE_LOG", str(tmp_path / "oracle.jsonl"))
     monkeypatch.setenv("MODELS_REGISTRY", str(tmp_path / "none.json"))
     monkeypatch.setenv("TX_BACKOFF", "0.1")
+    for k in SEPOLIA_KEYS:
+        monkeypatch.setenv(k, "")
     engine = make_engine(f"sqlite:///{(tmp_path / 'i.db').as_posix()}")
     init_db(engine)
     return node, session_factory(engine), tmp_path
