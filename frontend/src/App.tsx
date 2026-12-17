@@ -23,32 +23,29 @@ function WalletBar() {
   const w = useApp();
   return (
     <div className="wallet">
-      {w.mode === "none" ? (
-        <>
-          <button onClick={() => void w.connectMetaMask()}>Підключити MetaMask</button>
-          <TestWalletPicker />
-        </>
-      ) : (
-        <>
-          {w.mode === "test" ? <TestWalletPicker /> : <span className="muted small">MetaMask</span>}
-          <span className="addr" title={w.address ?? ""}>{shortHash(w.address, 6, 4)}</span>
-          <span className="rolechip" data-testid="roles">{roleNames(w.roles)}</span>
-          <button className="link" onClick={w.disconnect}>Відключити</button>
-        </>
-      )}
+      <WalletPicker />
+      <span className={`rolechip${w.mode === "none" ? " off" : ""}`} data-testid="roles">{w.mode === "none" ? "не підключено" : roleNames(w.roles)}</span>
+      {w.mode === "none"
+        ? <button className="ghost" onClick={() => void w.connectTest()}>Підключити</button>
+        : <button className="ghost" onClick={w.disconnect}>Відключити</button>}
     </div>
   );
 }
 
-function TestWalletPicker() {
+/** Один список і для MetaMask, і для тестових акаунтів локальної мережі, щоб шапка не змінювалась. */
+function WalletPicker() {
   const w = useApp();
+  const value = w.mode === "metamask" ? "mm" : String(w.testIndex);
   return (
-    <span className="testwallet">
-      <select aria-label="Тестовий акаунт" value={w.testIndex} onChange={(e) => void w.connectTest(Number(e.target.value))}>
-        {TEST_ACCOUNT_LABELS.map((l, i) => <option key={i} value={i}>{l}{w.testAccounts[i] ? ` (${shortHash(w.testAccounts[i], 6, 4)})` : ""}</option>)}
-      </select>
-      {w.mode !== "test" && <button onClick={() => void w.connectTest()}>Тестовий гаманець (локальна мережа)</button>}
-    </span>
+    <select
+      aria-label="Акаунт"
+      title="MetaMask або тестовий акаунт локальної мережі"
+      value={value}
+      onChange={(e) => (e.target.value === "mm" ? void w.connectMetaMask() : void w.connectTest(Number(e.target.value)))}
+    >
+      <option value="mm">MetaMask{w.mode === "metamask" && w.address ? ` (${shortHash(w.address, 6, 4)})` : ""}</option>
+      {TEST_ACCOUNT_LABELS.map((l, i) => <option key={i} value={i}>{l}{w.testAccounts[i] ? ` (${shortHash(w.testAccounts[i], 6, 4)})` : ""}</option>)}
+    </select>
   );
 }
 
@@ -92,17 +89,19 @@ export function App() {
               <div className="sub">Протидія відмиванню коштів · набір Elliptic</div>
             </div>
           </div>
-          <div className="status">
-            <span className={`dot ${w.apiOnline ? "on" : w.apiOnline === false ? "off" : ""}`} />API {w.apiOnline ? "доступне" : w.apiOnline === false ? "недоступне" : "…"}
-            <span className="muted small"> · мережа {w.cfg.chainId}{w.cfg.source === "fallback" ? " · конфігурація з deployments.json" : ""}</span>
-          </div>
           <WalletBar />
         </header>
-        <nav>
-          {nav.filter((n) => n.show).map((n) => (
-            <a key={n.to} href={`#/${n.to}`} className={effective === n.to ? "active" : ""}>{n.label}</a>
-          ))}
-        </nav>
+        <div className="navrow">
+          <nav>
+            {nav.filter((n) => n.show).map((n) => (
+              <a key={n.to} href={`#/${n.to}`} className={effective === n.to ? "active" : ""}>{n.label}</a>
+            ))}
+          </nav>
+          <div className="status" title={w.cfg.source === "fallback" ? "конфігурація з deployments.json" : undefined}>
+            <span className={`dot ${w.apiOnline ? "on" : w.apiOnline === false ? "off" : ""}`} />API {w.apiOnline ? "доступне" : w.apiOnline === false ? "недоступне" : "…"}
+            <span className="muted small"> · мережа {w.cfg.chainId}</span>
+          </div>
+        </div>
       </div>
     </div>
     <div className="wrap">
