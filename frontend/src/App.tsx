@@ -81,29 +81,41 @@ export function App() {
   else body = <AdminPage />;
 
   return (
+    <>
+    <div className="topbar">
+      <div className="topbar-in">
+        <header>
+          <div className="brand">
+            <div className="logo">AML</div>
+            <div>
+              <h1>Граф транзакцій і блокчейн</h1>
+              <div className="sub">Протидія відмиванню коштів · набір Elliptic</div>
+            </div>
+          </div>
+          <div className="status">
+            <span className={`dot ${w.apiOnline ? "on" : w.apiOnline === false ? "off" : ""}`} />API {w.apiOnline ? "доступне" : w.apiOnline === false ? "недоступне" : "…"}
+            <span className="muted small"> · мережа {w.cfg.chainId}{w.cfg.source === "fallback" ? " · конфігурація з deployments.json" : ""}</span>
+          </div>
+          <WalletBar />
+        </header>
+        <nav>
+          {nav.filter((n) => n.show).map((n) => (
+            <a key={n.to} href={`#/${n.to}`} className={effective === n.to ? "active" : ""}>{n.label}</a>
+          ))}
+        </nav>
+      </div>
+    </div>
     <div className="wrap">
-      <header>
-        <h1>AML: граф транзакцій і блокчейн</h1>
-        <div className="status">
-          <span className={`dot ${w.apiOnline ? "on" : w.apiOnline === false ? "off" : ""}`} />API {w.apiOnline ? "доступне" : w.apiOnline === false ? "недоступне" : "…"}
-          <span className="muted small"> · мережа {w.cfg.chainId}{w.cfg.source === "fallback" ? " · конфігурація з deployments.json" : ""}</span>
-        </div>
-        <WalletBar />
-      </header>
       {w.address && !w.chainOk && (
         <div className="banner err" role="alert">
           Гаманець у неправильній мережі (chainId {w.walletChainId ?? "?"}), потрібна {w.cfg.chainId}.
           {w.mode === "metamask" && <button onClick={() => void w.switchNetwork()}>Перемкнути мережу</button>}
         </div>
       )}
-      <nav>
-        {nav.filter((n) => n.show).map((n) => (
-          <a key={n.to} href={`#/${n.to}`} className={effective === n.to ? "active" : ""}>{n.label}</a>
-        ))}
-      </nav>
       {!w.address && <div className="banner">Підключіть гаманець, щоб працювати зі справами. Екрани «Рішення моделі» та «Журнал аудиту» доступні всім.</div>}
       <main>{body}</main>
       <Toasts />
     </div>
+    </>
   );
 }
